@@ -75,9 +75,13 @@ const Profile = ({ onNext }) => {
           placeholder="Enter image URL"
         />
 
-        <button type="submit" id="save_continue">
-          Save & Continue
-        </button>
+       <button type="submit" id="next">
+  Next
+</button>
+
+<button type="submit" id="save_continue">
+  Save & Continue
+</button>
       </form>
     </div>
   );
