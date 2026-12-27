@@ -5,6 +5,7 @@ import Profile from "./Profile";
 import Education from "./Education";
 import Skills from "./Skills";
 import Projects from "./Projects";
+import SocialMedia from "./SocialMedia";
 
 const App = () => {
   const [currentStep, setCurrentStep] = useState(0);
@@ -45,9 +46,16 @@ const App = () => {
       )}
 
       {currentStep === 4 && (
+        <SocialMedia
+          onNext={handleNext}
+          onBack={handleBack}
+        />
+      )}
+
+      {currentStep === 5 && (
         <div className="form-container">
-          <h1>Social Media</h1>
-          <p>Social Media section will be added next.</p>
+          <h1>Resume Preview</h1>
+          <p>Final resume preview will be added next.</p>
           <button id="back" onClick={handleBack}>
             Back
           </button>
