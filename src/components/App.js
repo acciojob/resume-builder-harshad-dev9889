@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import "./../styles/App.css";
 import Profile from "./Profile";
 import Education from "./Education";
+import Skills from "./Skills";
 
 const App = () => {
   const [currentStep, setCurrentStep] = useState(0);
@@ -29,9 +30,16 @@ const App = () => {
       )}
 
       {currentStep === 2 && (
+        <Skills
+          onNext={handleNext}
+          onBack={handleBack}
+        />
+      )}
+
+      {currentStep === 3 && (
         <div className="form-container">
-          <h1>Skills</h1>
-          <p>Skills section will be added next.</p>
+          <h1>Projects</h1>
+          <p>Projects section will be added next.</p>
           <button id="back" onClick={handleBack}>
             Back
           </button>
