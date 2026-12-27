@@ -121,9 +121,13 @@ const Projects = ({ onNext, onBack }) => {
         Back
       </button>
 
-      <button id="save_continue" onClick={onNext}>
-        Save & Continue
-      </button>
+     <button id="next" onClick={onNext}>
+  Next
+</button>
+
+<button id="save_continue" onClick={onNext}>
+  Save & Continue
+</button>
     </div>
   );
 };
