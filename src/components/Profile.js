@@ -1,4 +1,4 @@
-
+```jsx
 import React from "react";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -13,6 +13,30 @@ const Profile = ({ onNext }) => {
         [e.target.name]: e.target.value
       }
     });
+  };
+
+  const handleImageChange = (e) => {
+    const file = e.target.files[0];
+
+    if (file) {
+      if (!file.type.startsWith("image/")) {
+        alert("Please select a valid image.");
+        return;
+      }
+
+      const reader = new FileReader();
+
+      reader.onloadend = () => {
+        dispatch({
+          type: "UPDATE_PROFILE",
+          payload: {
+            url: reader.result
+          }
+        });
+      };
+
+      reader.readAsDataURL(file);
+    }
   };
 
   const handleSubmit = (e) => {
@@ -66,25 +90,38 @@ const Profile = ({ onNext }) => {
           required
         />
 
-        <label>Profile Image URL</label>
+        <label>Profile Image</label>
         <input
-          type="url"
+          type="file"
           name="url"
-          value={profile.url}
-          onChange={handleChange}
-          placeholder="Enter image URL"
+          accept="image/*"
+          onChange={handleImageChange}
         />
 
-       <button type="submit" id="next">
-  Next
-</button>
+        {profile.url && (
+          <img
+            src={profile.url}
+            alt="Profile Preview"
+            width="120"
+            height="120"
+            style={{
+              borderRadius: "50%",
+              objectFit: "cover"
+            }}
+          />
+        )}
 
-<button type="submit" id="save_continue">
-  Save & Continue
-</button>
+        <button type="submit" id="next">
+          Next
+        </button>
+
+        <button type="submit" id="save_continue">
+          Save & Continue
+        </button>
       </form>
     </div>
   );
 };
 
 export default Profile;
+```
