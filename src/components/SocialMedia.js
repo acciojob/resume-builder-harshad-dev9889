@@ -76,6 +76,7 @@ const SocialMedia = ({ onNext, onBack }) => {
 
           <button
             type="button"
+             id="delete_social"
             onClick={() => handleDelete(index)}
           >
             Delete
@@ -84,8 +85,13 @@ const SocialMedia = ({ onNext, onBack }) => {
       ))}
 
       <button id="back" onClick={onBack}>
+        
         Back
       </button>
+        <button id="next" onClick={onNext}>
+  Next
+</button>
+
 
       <button id="save_continue" onClick={onNext}>
         Save & Continue
