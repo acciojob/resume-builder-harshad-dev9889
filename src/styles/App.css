@@ -1,3 +1,4 @@
+```css
 * {
   box-sizing: border-box;
 }
@@ -6,30 +7,84 @@ body {
   margin: 0;
   font-family: Arial, sans-serif;
   background: #f4f6f9;
-  color: #222;
+  color: #333;
 }
 
 .app {
-  max-width: 850px;
-  margin: 30px auto;
+  max-width: 1000px;
+  margin: 0 auto;
   padding: 20px;
 }
 
+/* Header */
+.app-header {
+  background: #e83e8c;
+  color: white;
+  text-align: center;
+  padding: 22px;
+  border-radius: 8px;
+  margin-bottom: 30px;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 26px;
+  letter-spacing: 1px;
+}
+
+/* Progress Steps */
+.progress-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 30px 0;
+}
+
+.progress-step {
+  flex: 1;
+  text-align: center;
+  position: relative;
+}
+
+.progress-step span {
+  display: inline-flex;
+  width: 38px;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  background: #d1d5db;
+  color: white;
+  border-radius: 50%;
+  font-weight: bold;
+}
+
+.progress-step span.active {
+  background: #e83e8c;
+}
+
+.progress-step p {
+  font-size: 13px;
+  color: #555;
+}
+
+/* Form Card */
 .form-container {
-  background: #ffffff;
+  background: white;
+  max-width: 800px;
+  margin: 25px auto;
   padding: 35px;
   border-radius: 12px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
 }
 
 h1 {
+  color: #222;
   text-align: center;
-  color: #1e293b;
-  margin-bottom: 10px;
 }
 
 h2 {
-  color: #2563eb;
+  color: #e83e8c;
 }
 
 .form-container > p {
@@ -37,6 +92,7 @@ h2 {
   color: #64748b;
 }
 
+/* Form */
 form {
   display: flex;
   flex-direction: column;
@@ -53,7 +109,7 @@ input,
 textarea {
   width: 100%;
   padding: 12px;
-  font-size: 16px;
+  font-size: 15px;
   border: 1px solid #cbd5e1;
   border-radius: 6px;
   outline: none;
@@ -61,7 +117,7 @@ textarea {
 
 input:focus,
 textarea:focus {
-  border-color: #2563eb;
+  border-color: #e83e8c;
 }
 
 textarea {
@@ -69,11 +125,12 @@ textarea {
   resize: vertical;
 }
 
+/* Buttons */
 button {
   padding: 12px 20px;
   font-size: 15px;
   cursor: pointer;
-  background: #2563eb;
+  background: #e83e8c;
   color: white;
   border: none;
   border-radius: 6px;
@@ -81,9 +138,10 @@ button {
 }
 
 button:hover {
-  background: #1d4ed8;
+  background: #c92d73;
 }
 
+/* Added Items */
 .form-container > div {
   padding: 12px;
   margin-top: 12px;
@@ -91,13 +149,18 @@ button:hover {
   border-radius: 8px;
 }
 
+.form-container > div button {
+  width: auto;
+}
+
+/* Resume Preview */
 .resume-header {
   text-align: center;
   margin: 25px 0;
 }
 
 .resume-header img {
-  border: 3px solid #2563eb;
+  border: 3px solid #e83e8c;
   margin-bottom: 10px;
 }
 
@@ -107,18 +170,11 @@ hr {
   margin: 20px 0;
 }
 
+/* Mobile Responsive */
 @media (max-width: 600px) {
   .app {
-    margin: 10px auto;
     padding: 10px;
   }
 
   .form-container {
-    padding: 20px;
-  }
-
-  button {
-    width: 100%;
-    margin: 5px 0;
-  }
-}
+    padding: 20
